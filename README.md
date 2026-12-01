@@ -54,7 +54,12 @@ Additional command sequences and expected behavior are in [`test-data/commands.m
 ## Code organization
 
 - `src/simulator/robot.js` contains table bounds, parsing, reporting, and pure command state transitions.
-- `src/App.js` contains the interactive React interface and connects controls and batch commands to the same simulator functions.
-- `src/index.css` contains application styling and responsive layout.
+- `src/simulator/commandProcessor.js` processes single commands and command sequences through one shared path.
+- `src/components/` contains focused UI components for the table, controls, command runner, and activity log.
+- `src/App.js` coordinates application state and connects the UI to the command processor.
+- Tailwind CSS handles layout and responsive styling; `src/index.css` keeps base styles and the custom grid texture and robot animation.
+- `tailwind.config.js` defines the source files scanned for utility classes.
+
+Run the simulator tests with `npm test -- --watchAll=false`.
 
 Project conventions are documented in [`CONTRIBUTING.md`](CONTRIBUTING.md).
